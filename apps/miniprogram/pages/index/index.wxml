@@ -1,0 +1,237 @@
+<view class="page-index">
+  <!-- 顶部 Hero 区域 -->
+  <view class="hero-section">
+    <view class="hero-bg"></view>
+    <view class="hero-particles">
+      <view class="particle p1"></view>
+      <view class="particle p2"></view>
+      <view class="particle p3"></view>
+      <view class="particle p4"></view>
+      <view class="particle p5"></view>
+      <view class="particle p6"></view>
+    </view>
+    <view class="hero-content">
+      <view class="hero-badge">
+        <text class="badge-dot"></text>
+        <text>玳眼智孵</text>
+      </view>
+      <view class="hero-title">TurtleEye</view>
+      <view class="hero-subtitle">龟蛋与幼体龟智能识别系统</view>
+
+      <!-- 登录状态 -->
+      <view class="hero-status" wx:if="{{loggedIn}}">
+        <view class="status-avatar">
+          <text class="status-avatar-text">🐢</text>
+        </view>
+        <view class="status-info">
+          <text class="status-name">{{sessionLabel}}</text>
+          <text class="status-id">会话凭证仅保存在本机</text>
+        </view>
+        <view class="status-badge">
+          <text class="status-badge-dot"></text>
+          <text class="status-badge-text">在线</text>
+        </view>
+      </view>
+
+      <button wx:if="{{!loggedIn}}" class="hero-login-btn" bindtap="login">
+        <text class="login-icon">🔐</text>
+        <text>微信一键登录</text>
+        <text class="login-arrow">→</text>
+      </button>
+    </view>
+  </view>
+  <view class="wave-divider"></view>
+
+  <!-- 功能亮点（登录后显示） -->
+  <view class="feature-highlights" wx:if="{{loggedIn}}">
+    <view class="highlight-item highlight-item-teal">
+      <view class="highlight-icon">🎯</view>
+      <view class="highlight-text">AI 识别</view>
+    </view>
+    <view class="highlight-divider"></view>
+    <view class="highlight-item highlight-item-blue">
+      <view class="highlight-icon">📊</view>
+      <view class="highlight-text">置信分析</view>
+    </view>
+    <view class="highlight-divider"></view>
+    <view class="highlight-item highlight-item-amber">
+      <view class="highlight-icon">🛡️</view>
+      <view class="highlight-text">保护建议</view>
+    </view>
+    <view class="highlight-divider"></view>
+    <view class="highlight-item highlight-item-green">
+      <view class="highlight-icon">📝</view>
+      <view class="highlight-text">数据反馈</view>
+    </view>
+  </view>
+
+  <!-- 上传识别区域 -->
+  <view class="card upload-card">
+    <view class="card-header">
+      <view class="card-icon-wrap">
+        <view class="card-icon">📷</view>
+      </view>
+      <view class="card-header-text">
+        <view class="section-title">智能识别</view>
+        <view class="subtle">上传龟蛋、龟巢或幼体照片，AI 即刻分析</view>
+      </view>
+    </view>
+
+    <!-- 图片预览区 -->
+    <view class="upload-area upload-area-animated" bindtap="chooseImage">
+      <image wx:if="{{imagePath}}" class="image-preview" src="{{imagePath}}" mode="aspectFill"></image>
+      <view wx:else class="upload-placeholder">
+        <view class="upload-icon-wrap">
+          <view class="upload-icon">📸</view>
+        </view>
+        <view class="upload-text">点击选择或拍摄图片</view>
+        <view class="upload-hint">支持 JPG / PNG 格式，建议不超过 8MB</view>
+        <view class="upload-tips">
+          <view class="upload-tip">💡 自然光拍摄效果更佳</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-row">
+      <button class="btn-choose" bindtap="chooseImage">
+        <text class="btn-icon">🖼️</text>
+        <text>{{imagePath ? '重新选择' : '选择图片'}}</text>
+      </button>
+      <button class="btn-recognize" loading="{{uploading}}" disabled="{{!imagePath || uploading}}" bindtap="recognize">
+        <text class="btn-icon" wx:if="{{!uploading}}">🔍</text>
+        <text>{{uploading ? '识别中...' : '开始识别'}}</text>
+      </button>
+    </view>
+
+    <!-- 上传进度 -->
+    <view wx:if="{{uploading}}" class="progress-section">
+      <view class="progress-bar">
+        <view class="progress-bar-fill" style="width: {{progress}}%"></view>
+      </view>
+      <view class="progress-info">
+        <view class="progress-text">正在分析图片特征...</view>
+        <view class="progress-percent">{{progress}}%</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 识别结果 -->
+  <view wx:if="{{result}}" class="result-section">
+    <view class="card result-card">
+      <view class="result-header">
+        <view class="result-icon-wrap">
+          <view class="result-icon">✅</view>
+        </view>
+        <view class="result-header-text">
+          <view class="section-title">识别结果</view>
+          <view class="subtle">模型版本：{{result.model_version}}</view>
+        </view>
+      </view>
+
+      <!-- 演示模式提示 -->
+      <view class="mock-banner" wx:if="{{result.is_mock}}">
+        <text class="mock-banner-icon">🧪</text>
+        <text>演示模式结果：未加载真实模型，仅用于验证流程</text>
+      </view>
+
+      <!-- 核心结果 -->
+      <view class="result-tags">
+        <view class="tag tag-green">{{result.object_type}}</view>
+        <view class="tag tag-blue" wx:if="{{result.confidence_level === 'demo'}}">{{result.confidenceLabel}}</view>
+        <view class="tag tag-green" wx:elif="{{result.confidence_level === 'high'}}">{{result.confidenceLabel}}</view>
+        <view class="tag tag-amber" wx:elif="{{result.confidence_level === 'medium'}}">{{result.confidenceLabel}}</view>
+        <view class="tag tag-red" wx:else>{{result.confidenceLabel}}</view>
+      </view>
+
+      <!-- 置信度大数字 -->
+      <view class="confidence-display">
+        <view class="confidence-number conf-{{result.confidenceTone}}">{{result.confidence_percent}}</view>
+        <view class="confidence-unit">%</view>
+        <view class="confidence-label">置信度</view>
+      </view>
+
+      <!-- 置信度进度条 -->
+      <view class="confidence-bar-wrap">
+        <view class="confidence-bar-bg">
+          <view class="confidence-bar-fill bar-{{result.confidenceTone}}" style="width: {{result.confidenceWidth}}%"></view>
+        </view>
+      </view>
+
+      <!-- 结果详情 -->
+      <view class="result-details">
+        <view class="detail-row accent-bar-left">
+          <view class="detail-icon">🔬</view>
+          <view class="detail-content">
+            <view class="detail-label">疑似物种</view>
+            <view class="detail-value">{{result.species}}</view>
+          </view>
+        </view>
+        <view class="detail-row accent-bar-left accent-bar-amber">
+          <view class="detail-icon">🛡️</view>
+          <view class="detail-content">
+            <view class="detail-label">保护等级</view>
+            <view class="detail-value">{{result.protection_level}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 建议 -->
+      <view class="advice-section">
+        <view class="advice-header">
+          <text class="advice-icon">💡</text>
+          <text class="advice-title">保护建议</text>
+        </view>
+        <view class="advice-body">{{result.advice}}</view>
+      </view>
+
+      <!-- 反馈区域 -->
+      <view class="divider"></view>
+      <view class="feedback-section">
+        <view class="feedback-label">这次识别准确吗？您的反馈将帮助模型持续改进</view>
+        <view class="feedback-row">
+          <button class="feedback-btn feedback-correct {{result.feedback === 'correct' ? 'feedback-btn-active' : ''}}" disabled="{{feedbackSubmitting}}" bindtap="markCorrect">
+            <text class="fb-emoji">👍</text>
+            <text class="fb-text">准确</text>
+          </button>
+          <button class="feedback-btn feedback-wrong {{result.feedback === 'wrong' ? 'feedback-btn-active' : ''}}" disabled="{{feedbackSubmitting}}" bindtap="markWrong">
+            <text class="fb-emoji">👎</text>
+            <text class="fb-text">不准确</text>
+          </button>
+          <button class="feedback-btn feedback-unsure {{result.feedback === 'unsure' ? 'feedback-btn-active' : ''}}" disabled="{{feedbackSubmitting}}" bindtap="markUnsure">
+            <text class="fb-emoji">🤔</text>
+            <text class="fb-text">不确定</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="card tip-card" wx:if="{{!result}}">
+    <view class="tip-header">
+      <text class="tip-icon">🌿</text>
+      <text class="tip-title">温馨提示</text>
+    </view>
+    <view class="tip-body">发现疑似野生龟蛋、龟巢或幼体时，请不要触碰、搬移或带走。本系统识别结果仅供参考，请联系专业人员处理。</view>
+    <view class="tip-features">
+      <view class="tip-feature">
+        <text class="feature-icon">🎯</text>
+        <text class="feature-text">AI 智能识别</text>
+      </view>
+      <view class="tip-feature">
+        <text class="feature-icon">📊</text>
+        <text class="feature-text">置信度分析</text>
+      </view>
+      <view class="tip-feature">
+        <text class="feature-icon">🛡️</text>
+        <text class="feature-text">保护建议</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text class="version-text">TurtleEye v0.3.0 · 开源示例</text>
+  </view>
+</view>

@@ -1,0 +1,89 @@
+<view class="page-history">
+  <!-- 页面头部渐变条 -->
+  <view class="history-hero-bar">
+    <view class="hero-bar-bg"></view>
+    <view class="hero-bar-content">
+      <view class="hero-bar-title">识别记录</view>
+      <view class="hero-bar-stats" wx:if="{{records.length > 0}}">
+        <view class="hero-bar-pill">
+          <text class="hero-bar-num">{{records.length}}</text>
+          <text class="hero-bar-label">条记录</text>
+        </view>
+      </view>
+    </view>
+    <view class="hero-bar-action" bindtap="loadRecords">
+      <view class="hero-bar-refresh">🔄</view>
+    </view>
+  </view>
+  <view class="wave-divider"></view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{records.length === 0 && !loading}}" class="empty-state">
+    <view class="empty-illustration">
+      <view class="empty-circle">
+        <view class="empty-icon">📭</view>
+      </view>
+    </view>
+    <view class="empty-title">暂无识别记录</view>
+    <view class="empty-desc">去"识别"页上传图片，开始你的第一次识别吧</view>
+    <view class="empty-action">
+      <navigator url="/pages/index/index" open-type="switchTab" class="empty-btn">
+        <text class="empty-btn-icon">📷</text>
+        <text class="empty-btn-text">去识别</text>
+      </navigator>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载记录中...</view>
+  </view>
+
+  <!-- 记录列表 -->
+  <block wx:for="{{records}}" wx:key="id">
+    <view class="record-card accent-bar-left {{item.toneClass}}" bindtap="goDetail" data-id="{{item.id}}" style="animation-delay: {{index * 0.05}}s">
+      <view class="record-thumb-wrap">
+        <view class="record-thumb {{item.thumbClass}}">
+          <text class="record-thumb-emoji">{{item.thumbEmoji}}</text>
+        </view>
+        <view class="record-badge" wx:if="{{item.feedback === 'correct'}}">
+          <text class="badge-check">✓</text>
+        </view>
+        <view class="record-confidence-badge">
+          <text>{{item.thumbBadge}}</text>
+        </view>
+      </view>
+      <view class="record-body">
+        <view class="record-top">
+          <view class="record-species">{{item.species}}</view>
+          <view class="record-time">{{item.created_at}}</view>
+        </view>
+        <view class="record-tags">
+          <view class="tag tag-green tag-sm">{{item.object_type}}</view>
+          <view class="tag tag-blue tag-sm" wx:if="{{item.confidence_level === 'demo'}}">{{item.confidenceLabel}}</view>
+          <view class="tag tag-green tag-sm" wx:elif="{{item.confidence_level === 'high'}}">{{item.confidenceLabel}}</view>
+          <view class="tag tag-amber tag-sm" wx:elif="{{item.confidence_level === 'medium'}}">{{item.confidenceLabel}}</view>
+          <view class="tag tag-red tag-sm" wx:else>{{item.confidenceLabel}}</view>
+        </view>
+        <view class="record-feedback">
+          <text wx:if="{{item.feedback === 'correct'}}" class="fb-text fb-correct">
+            <text class="fb-icon">👍</text> 已确认准确
+          </text>
+          <text wx:elif="{{item.feedback === 'wrong'}}" class="fb-text fb-wrong">
+            <text class="fb-icon">👎</text> 标记不准确
+          </text>
+          <text wx:elif="{{item.feedback === 'unsure'}}" class="fb-text fb-unsure">
+            <text class="fb-icon">🤔</text> 不确定
+          </text>
+          <text wx:else class="fb-text fb-none">
+            <text class="fb-icon">💬</text> 未反馈
+          </text>
+        </view>
+      </view>
+      <view class="record-arrow-wrap">
+        <view class="record-arrow">›</view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,135 @@
+# ---------------------------------------------------------------------------
+# Secrets & local configuration
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+config.local.*
+*.local.*
+project.private.config.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets/
+
+# ---------------------------------------------------------------------------
+# Observation data, databases, exports, audio, annotations
+# ---------------------------------------------------------------------------
+data/
+datasets/
+dataclean/
+records/
+exports/
+uploads/
+media/
+audio/
+annotations/
+runs/
+services/api/data/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.jsonl
+*.feather
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.h5ad
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.mp4
+*.mov
+*.avi
+
+# ---------------------------------------------------------------------------
+# Images & other binary media (runtime uploads never ship in the repo)
+# ---------------------------------------------------------------------------
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.heic
+*.psd
+*.raw
+*.cr2
+*.nef
+*.arw
+
+# ---------------------------------------------------------------------------
+# Model weights & training artifacts
+# ---------------------------------------------------------------------------
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.h5
+*.hdf5
+*.ckpt
+*.safetensors
+*.weights
+*.engine
+*.bin
+*.caffemodel
+*.pb
+*.mlmodel
+*.torchscript
+weights/
+models/
+checkpoints/
+
+# ---------------------------------------------------------------------------
+# Python / Node / test / build caches
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.envrc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+build/
+dist/
+node_modules/
+miniprogram_npm/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Editors / OS / working notes
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+_audit/
+_work/

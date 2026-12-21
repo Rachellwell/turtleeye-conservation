@@ -1,0 +1,115 @@
+<view class="page-knowledge">
+  <!-- 页面头部 -->
+  <view class="knowledge-hero">
+    <view class="hero-bg-k"></view>
+    <view class="hero-particles-k">
+      <view class="particle-k pk1"></view>
+      <view class="particle-k pk2"></view>
+    </view>
+    <view class="hero-content-k">
+      <view class="hero-icon-k">🌿</view>
+      <view class="hero-title-k">生态科普</view>
+      <view class="hero-desc-k">了解龟蛋与幼体龟的保护知识</view>
+    </view>
+  </view>
+  <view class="wave-divider wave-divider-k"></view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载科普内容...</view>
+  </view>
+
+  <!-- 文章列表 -->
+  <view class="articles-section">
+    <view class="section-header">
+      <view class="section-title">保护知识</view>
+      <view class="section-count">{{filteredArticles.length}} 篇</view>
+    </view>
+
+    <!-- 分类筛选（分类由后端内容动态提供） -->
+    <view class="filter-bar">
+      <view wx:for="{{filters}}" wx:key="key" class="filter-chip {{activeFilter === item.key ? 'filter-chip-active' : ''}}" bindtap="setFilter" data-filter="{{item.key}}">{{item.label}}</view>
+    </view>
+
+    <block wx:for="{{filteredArticles}}" wx:key="id">
+      <view class="article-card {{item.expanded ? 'article-expanded' : ''}}" bindtap="toggleArticle" data-index="{{index}}" style="animation-delay: {{index * 0.05}}s">
+        <view class="article-header">
+          <view class="article-icon-wrap icon-bg-{{item.icon}}">
+            <view class="article-icon">{{item.iconEmoji}}</view>
+          </view>
+          <view class="article-header-text">
+            <view class="article-title">{{item.title}}</view>
+            <view class="article-summary">{{item.summary}}</view>
+          </view>
+          <view class="article-arrow-wrap">
+            <view class="article-arrow {{item.expanded ? 'arrow-up' : ''}}">›</view>
+          </view>
+        </view>
+        <view class="article-body" wx:if="{{item.expanded}}">
+          <view class="article-divider"></view>
+          <view class="article-content-area">
+            <view class="article-content">{{item.body}}</view>
+            <view class="article-quote" wx:if="{{item.quote}}">
+              <view class="quote-bar"></view>
+              <view class="quote-text">{{item.quote}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 重要提醒 -->
+  <view class="warning-card">
+    <view class="warning-icon-wrap">
+      <view class="warning-icon">⚠️</view>
+    </view>
+    <view class="warning-content">
+      <view class="warning-title">重要提醒</view>
+      <view class="warning-body">
+        本小程序结果仅供初步识别和科普参考。发现疑似野生龟蛋、龟巢或幼体时，请不要触碰、搬移、买卖或投喂，应联系当地林草、渔政、自然保护地、野生动物救护机构或专业人员处理。
+      </view>
+      <view class="warning-footer">
+        <view class="warning-tag">野生动物保护法</view>
+        <view class="warning-tag">禁止非法交易</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于系统 -->
+  <view class="card about-card">
+    <view class="about-header">
+      <view class="about-icon-wrap">
+        <view class="about-icon">🔬</view>
+      </view>
+      <view class="about-title">关于 TurtleEye</view>
+    </view>
+    <view class="about-body">
+      TurtleEye 是一套面向龟类保护科普与辅助识别的开源技术原型，包含微信小程序端、后端 API 与可选的模型接入示例，适合用于教学、课程设计和本地流程验证。
+    </view>
+    <view class="about-stats">
+      <view class="stat-item">
+        <view class="stat-icon">🧩</view>
+        <view class="stat-num">开源</view>
+        <view class="stat-label">技术实现</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">🔒</view>
+        <view class="stat-num">本地</view>
+        <view class="stat-label">数据留存</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-icon">🌿</view>
+        <view class="stat-num">科普</view>
+        <view class="stat-label">仅供初步参考</view>
+      </view>
+    </view>
+    <view class="about-version">
+      <view class="version-badge">
+        <text class="version-dot"></text>
+        <text class="version-label">v0.3.0</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,118 @@
+<view class="page-detail">
+  <!-- 加载中 -->
+  <view wx:if="{{!record}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载记录详情...</view>
+  </view>
+
+  <block wx:if="{{record}}">
+    <!-- 顶部摘要（纯 CSS/Emoji，不保存也不展示原始图片） -->
+    <view class="detail-hero detail-hero-{{record.tone}}">
+      <view class="hero-emoji">{{record.heroEmoji}}</view>
+      <view class="hero-overlay">
+        <view class="overlay-content">
+          <view class="overlay-tag">{{record.object_type}}</view>
+          <view class="overlay-confidence">
+            <text class="confidence-num">{{record.confidence_percent}}</text>
+            <text class="confidence-unit">%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="mock-banner" wx:if="{{record.is_mock}}">
+      <text class="mock-banner-icon">🧪</text>
+      <text>演示模式记录：未调用真实模型，仅用于验证流程</text>
+    </view>
+
+    <!-- 核心信息卡片 -->
+    <view class="card info-card">
+      <view class="detail-title">{{record.species}}</view>
+      <view class="detail-meta">
+        <view class="tag tag-green">{{record.object_type}}</view>
+        <view class="tag tag-blue" wx:if="{{record.confidence_level === 'demo'}}">{{record.confidenceLabel}}</view>
+        <view class="tag tag-green" wx:elif="{{record.confidence_level === 'high'}}">{{record.confidenceLabel}}</view>
+        <view class="tag tag-amber" wx:elif="{{record.confidence_level === 'medium'}}">{{record.confidenceLabel}}</view>
+        <view class="tag tag-red" wx:else>{{record.confidenceLabel}}</view>
+        <view class="tag tag-blue">{{record.model_version}}</view>
+      </view>
+
+      <!-- 置信度展示 -->
+      <view class="confidence-section">
+        <view class="confidence-header">
+          <text class="confidence-label">置信度（相对值，非概率校准）</text>
+          <text class="confidence-percent">{{record.confidence_percent}}%</text>
+        </view>
+        <view class="confidence-bar-bg">
+          <view class="confidence-bar-fill fill-{{record.tone}}" style="width: {{record.confidenceWidth}}%"></view>
+        </view>
+      </view>
+
+      <!-- 详细信息 -->
+      <view class="info-grid">
+        <view class="info-item">
+          <view class="info-icon-wrap info-icon-amber">
+            <view class="info-icon">🛡️</view>
+          </view>
+          <view class="info-content">
+            <view class="info-label">保护等级</view>
+            <view class="info-value">{{record.protection_level}}</view>
+          </view>
+        </view>
+        <view class="info-item">
+          <view class="info-icon-wrap info-icon-blue">
+            <view class="info-icon">📅</view>
+          </view>
+          <view class="info-content">
+            <view class="info-label">识别时间</view>
+            <view class="info-value">{{record.created_at}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 建议卡片 -->
+    <view class="card advice-card">
+      <view class="advice-header">
+        <view class="advice-icon-wrap">
+          <text class="advice-icon">💡</text>
+        </view>
+        <text class="advice-title">保护建议</text>
+      </view>
+      <view class="advice-body">{{record.advice}}</view>
+      <view class="advice-note">识别结果仅供参考，不构成物种鉴定或执法依据。请勿依据结果捕捉、交易或干扰野生动物。</view>
+    </view>
+
+    <!-- 反馈卡片 -->
+    <view class="card feedback-card">
+      <view class="feedback-header">
+        <view class="feedback-icon-wrap">📝</view>
+        <view class="feedback-header-text">
+          <view class="section-title">识别反馈</view>
+          <view class="subtle" wx:if="{{record.feedback}}">
+            当前状态：
+            <text wx:if="{{record.feedback === 'correct'}}" class="fb-status fb-correct">已确认准确</text>
+            <text wx:elif="{{record.feedback === 'wrong'}}" class="fb-status fb-wrong">标记不准确</text>
+            <text wx:elif="{{record.feedback === 'unsure'}}" class="fb-status fb-unsure">标记不确定</text>
+          </view>
+          <view class="subtle" wx:else>请选择本次识别的准确性</view>
+        </view>
+      </view>
+
+      <view class="feedback-btns">
+        <button class="fb-btn fb-btn-correct {{record.feedback === 'correct' ? 'fb-btn-active' : ''}}" disabled="{{feedbackSubmitting}}" bindtap="markCorrect">
+          <text class="fb-btn-icon">👍</text>
+          <text class="fb-btn-text">准确</text>
+        </button>
+        <button class="fb-btn fb-btn-wrong {{record.feedback === 'wrong' ? 'fb-btn-active' : ''}}" disabled="{{feedbackSubmitting}}" bindtap="markWrong">
+          <text class="fb-btn-icon">👎</text>
+          <text class="fb-btn-text">不准确</text>
+        </button>
+        <button class="fb-btn fb-btn-unsure {{record.feedback === 'unsure' ? 'fb-btn-active' : ''}}" disabled="{{feedbackSubmitting}}" bindtap="markUnsure">
+          <text class="fb-btn-icon">🤔</text>
+          <text class="fb-btn-text">不确定</text>
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

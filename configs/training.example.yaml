@@ -1,0 +1,29 @@
+# Training configuration TEMPLATE (no real values).
+# Copy to configs/training.local.yaml, which is git-ignored by "*.local.*",
+# then replace every placeholder. Do not commit the filled-in copy: it carries
+# architecture choices, dataset locations and numeric hyper-parameters.
+#
+# Paths are resolved relative to the repository root first, then the config dir.
+
+# Architecture YAML (with CBAM layers if use_cbam is true) or a local .pt path.
+model: REPLACE_ME
+
+# true only when "model" points to an Ultralytics-style YAML containing
+# "[-1, 1, CBAM, []]" layers and TURTLEYE_CBAM_REDUCTION /
+# TURTLEYE_CBAM_KERNEL_SIZE are set in .env.
+use_cbam: false
+
+# Optional: root directory for training outputs (created locally, git-ignored).
+project: REPLACE_ME_OR_LEAVE_BLANK
+
+# Ultralytics train() keyword arguments, all supplied locally.
+train:
+  data: REPLACE_ME              # path to your dataset YAML (excluded from git)
+  epochs: null                  # required, fill a number
+  imgsz: null                   # required, fill a number
+  batch: null                   # required, fill a number
+  device: null                  # required, e.g. "0" or "cpu"
+  workers: 0
+  # Add any other Ultralytics train arguments your experiment needs, e.g.
+  # optimizer, lr0, lrf, weight_decay, patience, augmentation settings.
+  # Keep those numbers out of version control.

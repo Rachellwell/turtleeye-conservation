@@ -1,0 +1,16 @@
+# Dataset YAML TEMPLATE (structure only; no real paths, classes or counts).
+# Copy to a git-ignored local location, fill it in, and point
+# train.data at it from your local training config.
+#
+# The dataset itself (images, labels, splits) stays on your machine or a
+# private storage volume. Deleting labels/annotations must never be committed.
+
+path: REPLACE_ME_WITH_DATASET_ROOT
+train: REPLACE_ME_TRAIN_IMAGES_DIR
+val: REPLACE_ME_VAL_IMAGES_DIR
+test: REPLACE_ME_OR_REMOVE
+
+# Replace with your own class catalog. Example labels below are placeholders.
+names:
+  0: class_a
+  1: class_b

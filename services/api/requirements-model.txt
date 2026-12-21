@@ -1,0 +1,5 @@
+# Optional dependencies for real ONNX inference (not needed in demo mode).
+# Install after the base requirements if you provide your own local weights.
+numpy>=1.26,<3.0
+Pillow>=10.0,<12.0
+onnxruntime>=1.17,<2.0

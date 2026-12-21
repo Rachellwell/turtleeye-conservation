@@ -1,0 +1,466 @@
+/* ===== TurtleEye 玳眼智孵 - 全局设计系统 ===== */
+
+/* ---- 基础重置与全局变量 ---- */
+page {
+  --color-primary: #0f766e;
+  --color-primary-light: #14b8a6;
+  --color-primary-lighter: #2dd4bf;
+  --color-primary-bg: #f0fdfa;
+  --color-primary-border: #99f6e4;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-bg: #f8fafc;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-xl: 36rpx;
+  --radius-full: 999rpx;
+  --shadow-sm: 0 2rpx 8rpx rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 8rpx 32rpx rgba(15, 23, 42, 0.08);
+  --shadow-primary: 0 4rpx 20rpx rgba(15, 118, 110, 0.15);
+  --shadow-glow: 0 4rpx 24rpx rgba(15, 118, 110, 0.2);
+
+  --color-accent: #f59e0b;
+  --color-accent-bg: #fffbeb;
+  --color-accent-border: #fde68a;
+  --color-secondary: #6366f1;
+  --color-secondary-bg: #eef2ff;
+  --color-secondary-border: #c7d2fe;
+  --color-purple: #8b5cf6;
+  --color-purple-bg: #f5f3ff;
+
+  --gradient-hero: linear-gradient(135deg, #0f766e 0%, #0d9488 40%, #14b8a6 70%, #2dd4bf 100%);
+  --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  --gradient-cool: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- 容器 ---- */
+.container {
+  padding: 24rpx 28rpx 120rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ---- 卡片系统 ---- */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-highlight {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+  border: 2rpx solid rgba(15, 118, 110, 0.08);
+}
+
+.card-elevated {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---- 渐变卡片 ---- */
+.card-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow-primary);
+}
+
+/* ---- 标题系统 ---- */
+.title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: 2rpx;
+}
+
+.title-dark {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: 2rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #134e4a;
+  margin-bottom: 16rpx;
+}
+
+.subtle {
+  color: var(--color-text-muted);
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+/* ---- 按钮系统 ---- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 30rpx;
+  padding: 24rpx 0;
+  margin-top: 20rpx;
+  border: none;
+  letter-spacing: 4rpx;
+  box-shadow: var(--shadow-primary);
+  transition: all 0.2s ease;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary[disabled] {
+  background: #cbd5e1;
+  color: #94a3b8;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary-border);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  margin-top: 16rpx;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2rpx dashed var(--color-primary-border);
+  border-radius: var(--radius-full);
+  font-size: 26rpx;
+  padding: 16rpx 0;
+}
+
+.btn-ghost::after {
+  border: none;
+}
+
+/* ---- 标签系统 ---- */
+.tag {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  font-size: 22rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+  transition: all 0.2s ease;
+}
+
+.tag-green {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1rpx solid #a7f3d0;
+}
+
+.tag-amber {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1rpx solid #fde68a;
+}
+
+.tag-red {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1rpx solid #fecaca;
+}
+
+.tag-blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1rpx solid #bfdbfe;
+}
+
+.tag-primary {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  border: 1rpx solid var(--color-primary-border);
+}
+
+/* ---- 键值对 ---- */
+.kv {
+  margin-top: 16rpx;
+  line-height: 1.8;
+}
+
+.kv-label {
+  color: var(--color-text-muted);
+  font-size: 24rpx;
+}
+
+.kv-value {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 28rpx;
+}
+
+/* ---- 图片预览 ---- */
+.image-preview {
+  width: 100%;
+  height: 420rpx;
+  border-radius: var(--radius-md);
+  background: var(--color-border);
+  margin: 20rpx 0;
+}
+
+/* ---- 行布局 ---- */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+/* ---- 分割线 ---- */
+.divider {
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+  margin: 24rpx 0;
+}
+
+/* ---- 空状态 ---- */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: var(--color-text-muted);
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.8;
+}
+
+/* ---- 加载状态 ---- */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+  color: var(--color-text-secondary);
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 24rpx;
+  color: var(--color-text-muted);
+}
+
+/* ---- 渐入动画 ---- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* ---- 进度条美化 ---- */
+.progress-bar {
+  height: 12rpx;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-lighter) 100%);
+  border-radius: var(--radius-full);
+  transition: width 0.6s ease;
+}
+
+/* ---- 安全区域适配 ---- */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ---- 装饰线卡片 ---- */
+.card-accent {
+  border-left: 6rpx solid var(--color-primary);
+}
+
+.card-accent-amber {
+  border-left: 6rpx solid var(--color-accent);
+}
+
+.card-accent-blue {
+  border-left: 6rpx solid var(--color-secondary);
+}
+
+/* ---- 渐变标签 ---- */
+.tag-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.tag-gradient-warm {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #f97316 100%);
+  color: #ffffff;
+  border: none;
+}
+
+/* ---- 选择型标签 ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: var(--color-text-secondary);
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.chip-active {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  border-color: var(--color-primary-border);
+}
+
+/* ---- 带图标分割线 ---- */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 28rpx 0;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+.section-divider-icon {
+  font-size: 24rpx;
+  opacity: 0.6;
+}
+
+/* ---- 图标背景变体 ---- */
+.icon-bg-teal { background: var(--color-primary-bg); border-color: var(--color-primary-border); }
+.icon-bg-amber { background: var(--color-accent-bg); border-color: var(--color-accent-border); }
+.icon-bg-blue { background: var(--color-secondary-bg); border-color: var(--color-secondary-border); }
+.icon-bg-purple { background: var(--color-purple-bg); border-color: #ddd6fe; }
+.icon-bg-green { background: #ecfdf5; border-color: #a7f3d0; }
+.icon-bg-gray { background: #f1f5f9; border-color: #e2e8f0; }
+
+/* ---- 彩色装饰条 ---- */
+.accent-bar-left {
+  position: relative;
+}
+
+.accent-bar-left::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16rpx;
+  bottom: 16rpx;
+  width: 6rpx;
+  border-radius: 999rpx;
+  background: var(--color-primary);
+}
+
+.accent-bar-left.accent-high::before { background: linear-gradient(180deg, #10b981, #059669); }
+.accent-bar-left.accent-mid::before { background: linear-gradient(180deg, #f59e0b, #d97706); }
+.accent-bar-left.accent-low::before { background: linear-gradient(180deg, #ef4444, #dc2626); }
+
+/* ---- 波浪分割 ---- */
+.wave-divider {
+  position: relative;
+  height: 40rpx;
+  margin-top: -1rpx;
+  overflow: hidden;
+}
+
+.wave-divider::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 40rpx;
+  background: var(--color-bg);
+  border-radius: 50% 50% 0 0;
+}

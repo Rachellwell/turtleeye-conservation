@@ -1,0 +1,38 @@
+{
+  "turtle": {
+    "model_version": "example-dataset-v0",
+    "object_type": "疑似幼体龟",
+    "classes": {
+      "0": {
+        "species": "示例物种A（占位标签）",
+        "object_type": "疑似幼体龟",
+        "protection_level": "示例保护等级：请替换为本地核实信息",
+        "advice": "示例建议：保持距离，记录大致区域，并联系当地专业机构。"
+      },
+      "1": {
+        "species": "示例物种B（占位标签）",
+        "object_type": "疑似幼体龟",
+        "protection_level": "示例保护等级：请替换为本地核实信息",
+        "advice": "示例建议：不要捕捉或带离原地，请专业人员复核。"
+      }
+    }
+  },
+  "egg": {
+    "model_version": "example-dataset-v0",
+    "object_type": "疑似龟蛋",
+    "classes": {
+      "0": {
+        "species": "示例龟蛋类别A（占位标签）",
+        "object_type": "疑似龟蛋",
+        "protection_level": "示例保护等级：请替换为本地核实信息",
+        "advice": "示例建议：不挖掘、不翻动，保持原状并联系保护机构。"
+      },
+      "1": {
+        "species": "示例龟蛋类别B（占位标签）",
+        "object_type": "疑似龟蛋",
+        "protection_level": "示例保护等级：请替换为本地核实信息",
+        "advice": "示例建议：不要公开巢址信息，向保护管理部门报告。"
+      }
+    }
+  }
+}

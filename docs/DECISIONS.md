@@ -26,7 +26,7 @@
 | D20 | 旧文档、旧策划、旧代码版本 | 不进入仓库；仅重写为 `docs/` 下四份最终说明 | 旧文档含多时段矛盾版本、个人信息与内部计划；保留会违反隐私/位置红线并增加审阅成本 |
 | D21 | 依赖策略 | 根依赖尽量小：FastAPI、uvicorn、httpx、python-dotenv、python-multipart、pytest；推理依赖（numpy/Pillow/onnxruntime）放可选 `requirements-model.txt`；训练依赖不进核心安装 | 演示模式无推理依赖也能跑通；避免让贡献者被重型训练依赖卡住 |
 | D22 | 门禁中的 PII 与位置检查 | 扫描邮箱、手机号、学号/身份证样式与除回环/未指定地址外的 IPv4；仓库不存坐标字段 | 在不依赖外部名单的情况下减少误带个人信息的概率；真正的位置数据在源目录层面已隔离 |
-| D23 | 仓库元数据与最终报告语言 | 英文简介 + 中文 README/docs；description 用龟类保护识别/监测技术；topics 用 turtles/conservation/biodiversity/wildlife/wechat-miniprogram/fastapi/onnx | 面向国内协作者与开源检索；按实际技术栈而非补充段的 birds 模板 |
+| D23 | 仓库元数据与最终报告语言 | 仓库标题保留英文、README/docs 用中文；description 用中文一句话说明龟类保护识别/监测技术；topics 用 turtles/conservation/biodiversity/wildlife/wechat-miniprogram/fastapi/onnx | 面向国内协作者与开源检索；按实际技术栈而非补充段的 birds 模板 |
 | D24 | 是否需要子代理 | 文档、代码、安全、资产四路子代理并行研读与扫描，主代理负责所有改写、门禁与发布 | 用户明确要求多子系统并行；最终裁定与交付责任归主代理 |
 
 ## 未决 / 需人工确认

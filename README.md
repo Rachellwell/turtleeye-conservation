@@ -1,5 +1,7 @@
 # TurtleEye · 龟类保护识别与科普小程序（开源技术实现）
 
+简体中文 | [English](README.en.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -10,6 +12,44 @@
 > 面向龟类保护科普与早期阶段辅助识别的开源技术原型：**只开源技术与实现，不包含任何真实观测数据、图片、模型权重、关键参数、密钥或个人隐私。**
 
 TurtleEye 将“微信小程序 + FastAPI 服务端 + 可选本地 ONNX 推理 + 可选训练工具”整合为一个可复现的最小系统。仓库默认以**演示模式（demo mode）**运行：无需真实数据、图片、权重或微信凭据，即可跑通登录、上传（合成图片）、识别结果记录、用户反馈与科普内容展示的完整流程；所有看似“识别结果”的演示输出都会明确标注为 `is_mock: true`，不会伪造真实物种判断。
+
+## 先看预览
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Rachellwell/Rachellwell/main/promo/turtleeye-preview.png" alt="TurtleEye 微信小程序界面示意：识别入口、演示模式标识与最近识别示例" width="100%">
+</p>
+
+<p align="center"><sub>项目预览图 · 界面示意，非真机截图；实际页面以 <code>apps/miniprogram</code> 代码为准</sub></p>
+
+## 立即跑起来（演示模式，默认）
+
+**要求：** Python 3.10+。不需要真实图片、模型权重或微信凭据。
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/Rachellwell/turtleeye-conservation.git
+cd turtleeye-conservation
+py -m venv .venv; .\.venv\Scripts\Activate.ps1
+python -m pip install -r services/api/requirements-dev.txt
+uvicorn services.api.main:app --reload --port 8000
+```
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/Rachellwell/turtleeye-conservation.git
+cd turtleeye-conservation
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r services/api/requirements-dev.txt
+uvicorn services.api.main:app --reload --port 8000
+```
+
+服务启动后，打开 <http://127.0.0.1:8000/docs> 查看接口，或访问 <http://127.0.0.1:8000/api/health> 确认服务状态。
+
+小程序端用微信开发者工具导入 `apps/miniprogram`。`utils/config.js` 的 `dev` 环境默认指向本机 `http://127.0.0.1:8000`，本地调试无需改仓库配置。演示模式下所有识别结果均带 `is_mock=true`，仅用于流程验证。
+
+**如果这个项目对你有帮助，点一个 ⭐ Star 能让更多关注龟类保护与隐私设计的人看到；欢迎提 issue 或 PR。**
 
 ---
 
